@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel WA Akbar</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --bg-main: #000000;
+            --bg-card: #1A1A1A;
+            --text: #FFFFFF;
+            --accent: #FFD700;
+            --disabled: #555555;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow: hidden;
+        }
+
+        /* HALAMAN PASSWORD */
+        .password-page {
+            display: block;
+            background-color: var(--bg-card);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 3px solid var(--accent);
+        }
+
+        .logo {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .password-page h1 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .password-page h1 span {
+            color: var(--accent);
+        }
+
+        .pass-input {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--bg-main);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            outline: none;
+        }
+
+        .pass-input::placeholder {
+            color: var(--disabled);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--bg-main);
+            cursor: pointer;
+        }
+
+        /* HALAMAN UTAMA PANEL */
+        .main-panel {
+            display: none;
+            background-color: var(--bg-card);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            border: 3px solid var(--accent);
+        }
+
+        .main-panel h2 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .main-panel h2 span {
+            color: var(--accent);
+        }
+
+        .number-input {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--bg-main);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            outline: none;
+        }
+
+        .number-input::placeholder {
+            color: var(--disabled);
+        }
+
+        .features-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        .feature-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--bg-main);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .feature-btn i {
+            margin-right: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .code-text {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: var(--bg-main);
+            border-radius: 10px;
+            text-align: center;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* MODAL PESAN */
+        .message-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 3px solid var(--accent);
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .modal-content p span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .ok-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--bg-main);
+            cursor: pointer;
+        }
+
+        /* RESPONSIF */
+        @media (max-width: 400px) {
+            .password-page h1 {
+                font-size: 1.5rem;
+            }
+            .main-panel h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HALAMAN PASSWORD -->
+    <div class="password-page" id="passwordPage">
+        <i class="fab fa-whatsapp logo"></i>
+        <h1>PANEL<span>WA</span></h1>
+        <input type="password" class="pass-input" id="passwordField" placeholder="MASUKKAN PASSWORD">
+        <button class="login-btn" onclick="checkPassword()">MASUK</button>
+    </div>
+
+    <!-- HALAMAN UTAMA PANEL -->
+    <div class="main-panel" id="mainPanel">
+        <h2>FITUR BUG <span>WA</span></h2>
+        <input type="text" class="number-input" id="bugNumber" placeholder="MASUKKAN NOMOR BUG WA (FORMAT: 628XXXXXXXXX)">
+        
+        <div class="features-title">PILIH FITUR BUG WA:</div>
+        <button class="feature-btn" onclick="runBugFeature('iOS')">
+            <i class="fab fa-apple"></i> BUG WA iOS SPAM
+        </button>
+        <button class="feature-btn" onclick="runBugFeature('ANDROID BLACK SCREEN')">
+            <i class="fab fa-android"></i> BUG WA ANDROID BLACK SCREEN
+        </button>
+
+        <div class="code-text">KODE BUG WA: BWAKBR9064</div>
+    </div>
+
+    <!-- MODAL PESAN -->
+    <div class="message-modal" id="messageModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle modal-icon"></i>
+            <p>BUG WA SELESAI<br>Nomor <span id="displayNumber"></span> - Inter Verifikasi<br><br>TERIMA KASIH TELAH MENCOBA FITUR KAMI</p>
+            <button class="ok-btn" onclick="backToMain()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // PASSWORD PANEL (BESAR TANPA SPASI: PANELWA)
+        const CORRECT_PASSWORD = "PANELWA";
+
+        // CEK PASSWORD
+        function checkPassword() {
+            const inputPass = document.getElementById('passwordField').value.trim();
+            if (inputPass === CORRECT_PASSWORD) {
+                document.getElementById('passwordPage').style.display = 'none';
+                document.getElementById('mainPanel').style.display = 'block';
+            } else {
+                alert("PASSWORD SALAH! SILAHKAN COBA LAGI");
+                document.getElementById('passwordField').value = "";
+            }
+        }
+
+        // JALANKAN FITUR BUG WA
+        function runBugFeature(featureType) {
+            const numberInput = document.getElementById('bugNumber');
+            const number = numberInput.value.trim();
+            
+            // CEK FORMAT NOMOR
+            if (number === "" || !number.startsWith("62") || number.length < 10) {
+                alert("MASUKKAN NOMOR DENGAN FORMAT BENAR!\nCONTOH: 6281234567890");
+                numberInput.focus();
+                return;
+            }
+
+            // TAMPILKAN NOMOR DI MODAL
+            document.getElementById('displayNumber').textContent = number;
+            // TAMPILKAN MODAL
+            document.getElementById('messageModal').style.display = "flex";
+        }
+
+        // KEMBALI KE MENU AWAL PANEL
+        function backToMain() {
+            document.getElementById('messageModal').style.display = "none";
+            document.getElementById('bugNumber').value = "";
+        }
+
+        // FITUR ENTER UNTUK LOGIN
+        document.getElementById('passwordField').addEventListener('keypress', function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+
+        // FITUR ENTER UNTUK KIRIM
+        document.getElementById('bugNumber').addEventListener('keypress', function(event) {
+            if (event.key === "Enter") {
+                runBugFeature("DEFAULT");
+            }
+        });
+    </script>
+</body>
+</html>
